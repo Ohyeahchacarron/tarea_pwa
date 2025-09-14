@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Agenda de Contactos (PWA)</title>
+
+  <link rel="stylesheet" href="index.css"/>
+
+  <link rel="icon" href="favicon.png" type="image/png"/>
+  <link rel="manifest" href="manifest.json"/>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
+</head>
+
+<body>
+  <header class="container">
+    <h1>Agenda de Contactos</h1>
+
+    <form id="contact-form" autocomplete="on">
+      <input type="text" id="name" name="name" placeholder="Nombre" required />
+      <input type="tel" id="phone" name="phone" placeholder="Teléfono" pattern="[0-9+() -]{6,}" required />
+      <input type="email" id="email" name="email" placeholder="Correo" required />
+      <button type="submit" id="add-contact">Añadir</button>
+    </form>
+
+    <input type="search" id="search" placeholder="Buscar" aria-label="Buscar contactos" />
+  </header>
+
+  <main class="container">
+    <section class="contact-list">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Teléfono</th>
+            <th>Correo</th>
+          </tr>
+        </thead>
+        <tbody id="contacts"></tbody>
+      </table>
+      <p id="empty" hidden>Sin contactos</p>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dexie/4.2.0/dexie.min.js"
+          integrity="sha512-LuXLH9xON6/aAGYxi4Z1Dx8588Z80gY3iMmGtUlYmblUc1ulC/cGHuANXIvm8fnIWp5ShUk2MRBIWylGguXF9g=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script src="index.js"></script>
+</body>
+</html>
